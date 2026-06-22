@@ -2,6 +2,7 @@ import { ScrollView } from "std-widgets.slint";
 import { m3e_baseButton } from "../components/button.slint";
 import { m3e_slider } from "../components/slider.slint";
 import { m3e_icon } from "../components/icon.slint";
+import { m3e_switch } from "../components/switch.slint";
 import { m3e_palette } from "../libraries/palette.slint";
 import { m3e_metrics } from "../libraries/metrics.slint";
 
@@ -67,6 +68,43 @@ export component Demo inherits Window {
                     glyph: " Rust!";
                     size: 24px;
                     icon_color: m3e_palette.current.secondary;
+                }
+            }
+
+            Text {
+                text: "Switches";
+                font-size: 16px;
+                font-weight: 600;
+                color: m3e_palette.current.primary;
+            }
+
+            HorizontalLayout {
+                spacing: m3e_metrics.size_40;
+
+                VerticalLayout {
+                    spacing: m3e_metrics.size_14;
+                    m3e_switch {
+                        checked: false;
+                        show_icon: false;
+                    }
+
+                    m3e_switch {
+                        checked: true;
+                        show_icon: false;
+                    }
+                }
+
+                VerticalLayout {
+                    spacing: m3e_metrics.size_14;
+                    m3e_switch {
+                        checked: false;
+                        show_icon: true;
+                    }
+
+                    m3e_switch {
+                        checked: true;
+                        show_icon: true;
+                    }
                 }
             }
 

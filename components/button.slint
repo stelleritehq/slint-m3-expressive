@@ -13,6 +13,8 @@ export component m3_baseButton {
     property <length> ripple-size: m3_metrics.size_0;
     property <float> ripple-opacity: 0.0;
     property <bool> force-anim: false;
+    in property <color> color: m3_palette.current.primary;
+    in property <color> onColor: m3_palette.current.onPrimary;
 
     Timer {
         interval: 100ms;
@@ -106,13 +108,13 @@ export component m3_baseButton {
             width: root.width;
             height: m3_metrics.size_56;
             border-radius: m3_metrics.border_radius_large;
-            background: m3_palette.current.primary;
+            background: color;
             clip: true;
 
             Rectangle {
                 width: parent.width;
                 height: parent.height;
-                background: m3_palette.current.onPrimary;
+                background: onColor;
                 opacity: layer-alpha;
             }
 
@@ -124,13 +126,13 @@ export component m3_baseButton {
                 height: root.ripple-size;
                 border-radius: self.width / 2;
 
-                background: m3_palette.current.onPrimary;
+                background: onColor;
                 opacity: root.ripple-opacity;
             }
 
             Text {
                 text: root.text;
-                color: m3_palette.current.onPrimary;
+                color: onColor;
                 font-size: m3_metrics.size_14;
                 font-weight: 600;
                 horizontal-alignment: center;

@@ -1,62 +1,93 @@
+import { ScrollView } from "std-widgets.slint";
 import { m3_baseButton } from "../components/button.slint";
-import { m3e_slider } from "../components/slider.slint";
+import { m3_slider } from "../components/slider.slint";
+import { M3Icon } from "../components/icon.slint";
 import { m3_palette } from "../libraries/palette.slint";
 import { m3_metrics } from "../libraries/metrics.slint";
 
 export component Demo inherits Window {
-    title: "M3E Demo";
+    title: "M3 Expressive Demo";
     width: 400px;
     height: 600px;
     background: m3_palette.current.background;
 
-    VerticalLayout {
-        padding: m3_metrics.size_40;
-        spacing: m3_metrics.size_40;
-        alignment: start;
+    ScrollView {
+        width: 100%;
+        height: 100%;
 
-        Text {
-            text: "M3E UI";
-            font-size: 24px;
-            font-weight: 700;
-            color: m3_palette.current.onBackground;
-            horizontal-alignment: center;
-        }
+        VerticalLayout {
+            padding: m3_metrics.size_40;
+            spacing: m3_metrics.size_40;
+            alignment: start;
 
-        Text {
-            text: "Buttons";
-            font-size: 16px;
-            font-weight: 600;
-            color: m3_palette.current.primary;
-        }
-
-        HorizontalLayout {
-            spacing: m3_metrics.size_14;
-            m3_baseButton {
-                text: "Primary";
+            Text {
+                text: "M3E UI";
+                font-size: 24px;
+                font-weight: 700;
+                color: m3_palette.current.onBackground;
+                horizontal-alignment: center;
             }
 
-            m3_baseButton {
-                text: "Secondary";
+            Text {
+                text: "Buttons";
+                font-size: 16px;
+                font-weight: 600;
+                color: m3_palette.current.primary;
             }
-        }
 
-        Text {
-            text: "Sliders";
-            font-size: 16px;
-            font-weight: 600;
-            color: m3_palette.current.primary;
-        }
+            HorizontalLayout {
+                spacing: m3_metrics.size_14;
+                m3_baseButton {
+                    text: "Primary";
+                }
 
-        m3e_slider {
-            value: 0.3;
-        }
+                m3_baseButton {
+                    text: "Secondary";
+                    color: m3_palette.current.secondary;
+                    onColor: m3_palette.current.onSecondary;
+                }
+            }
 
-        m3e_slider {
-            value: 0.8;
-        }
+            Text {
+                text: "Icons";
+                font-size: 16px;
+                font-weight: 600;
+                color: m3_palette.current.primary;
+            }
 
-        Rectangle {
-            vertical-stretch: 1;
+            HorizontalLayout {
+                spacing: m3_metrics.size_14;
+                M3Icon {
+                    glyph: "";
+                    size: 24px;
+                    icon_color: m3_palette.current.primary;
+                }
+
+                M3Icon {
+                    glyph: " Rust!";
+                    size: 24px;
+                    icon_color: m3_palette.current.secondary;
+                }
+            }
+
+            Text {
+                text: "Sliders";
+                font-size: 16px;
+                font-weight: 600;
+                color: m3_palette.current.primary;
+            }
+
+            m3_slider {
+                value: 0.3;
+            }
+
+            m3_slider {
+                value: 0.8;
+            }
+
+            Rectangle {
+                vertical-stretch: 1;
+            }
         }
     }
 }

@@ -1,0 +1,62 @@
+import { m3_baseButton } from "../components/button.slint";
+import { m3e_slider } from "../components/slider.slint";
+import { m3_palette } from "../libraries/palette.slint";
+import { m3_metrics } from "../libraries/metrics.slint";
+
+export component Demo inherits Window {
+    title: "M3E Demo";
+    width: 400px;
+    height: 600px;
+    background: m3_palette.current.background;
+
+    VerticalLayout {
+        padding: m3_metrics.size_40;
+        spacing: m3_metrics.size_40;
+        alignment: start;
+
+        Text {
+            text: "M3E UI";
+            font-size: 24px;
+            font-weight: 700;
+            color: m3_palette.current.onBackground;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: "Buttons";
+            font-size: 16px;
+            font-weight: 600;
+            color: m3_palette.current.primary;
+        }
+
+        HorizontalLayout {
+            spacing: m3_metrics.size_14;
+            m3_baseButton {
+                text: "Primary";
+            }
+
+            m3_baseButton {
+                text: "Secondary";
+            }
+        }
+
+        Text {
+            text: "Sliders";
+            font-size: 16px;
+            font-weight: 600;
+            color: m3_palette.current.primary;
+        }
+
+        m3e_slider {
+            value: 0.3;
+        }
+
+        m3e_slider {
+            value: 0.8;
+        }
+
+        Rectangle {
+            vertical-stretch: 1;
+        }
+    }
+}

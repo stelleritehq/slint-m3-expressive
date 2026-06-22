@@ -1,0 +1,84 @@
+// Copyright © rokybeast (github/@rokybeast)
+// The crate 'm3-expressive' is part of the Stellerite Shell.
+
+export struct m3_scheme {
+    // primary
+    primary: color,
+    onPrimary: color,
+    primaryContainer: color,
+    onPrimaryContainer: color,
+
+    // secn
+    secondary: color,
+    onSecondary: color,
+    secondaryContainer: color,
+    onSecondaryContainer: color,
+
+    // tert
+    tertiary: color,
+    onTertiary: color,
+    tertiaryContainer: color,
+    onTertiaryContainer: color,
+
+    // err
+    error: color,
+    onError: color,
+    errorContainer: color,
+    onErrorContainer: color,
+
+    // bg
+    background: color,
+    onBackground: color,
+
+    // surface
+    surface: color,
+    onSurface: color,
+    surfaceVariant: color,
+    onSurfaceVariant: color,
+    surfaceTint: color,
+
+    // outlines
+    outline: color,
+    outlineVariant: color,
+
+    // tools
+    shadow: color,
+    scrim: color,
+
+    // inversed
+    inverseSurface: color,
+    inverseOnSurface: color,
+    inversePrimary: color,
+
+    // primary (fix)
+    primaryFixed: color,
+    onPrimaryFixed: color,
+    primaryFixedDim: color,
+    onPrimaryFixedVariant: color,
+
+    // secn. (fix)
+    secondaryFixed: color,
+    onSecondaryFixed: color,
+    secondaryFixedDim: color,
+    onSecondaryFixedVariant: color,
+
+    // tert (fix)
+    tertiaryFixed: color,
+    onTertiaryFixed: color,
+    tertiaryFixedDim: color,
+    onTertiaryFixedVariant: color,
+
+    // surface
+    surfaceDim: color,
+    surfaceBright: color,
+    surfaceContainerLowest: color,
+    surfaceContainerLow: color,
+    surfaceContainer: color,
+    surfaceContainerHigh: color,
+    surfaceContainerHighest: color,
+}
+
+export struct m3_schemes {
+    light: m3_scheme, // light mode (config file defined)
+    dark: m3_scheme // dark mode (config file defined)
+}

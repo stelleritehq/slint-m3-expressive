@@ -1,0 +1,150 @@
+// Copyright © rokybeast (github/@rokybeast)
+// The crate 'm3-expressive' is part of the Stellerite Shell.
+
+import { m3_animations } from "../libraries/animations.slint";
+import { m3_palette } from "../libraries/palette.slint";
+import { m3_metrics } from "../libraries/metrics.slint";
+
+export component m3_baseButton {
+    in property <string> text: "Base Button";
+    callback clicked;
+
+    property <float> layer-alpha: 0.0;
+    property <length> ripple-size: m3_metrics.size_0;
+    property <float> ripple-opacity: 0.0;
+    property <bool> force-anim: false;
+
+    Timer {
+        interval: 100ms;
+        running: root.force-anim;
+        triggered => {
+            root.force-anim = false;
+        }
+    }
+
+    width: m3_metrics.size_100;
+    height: m3_metrics.size_56;
+
+    states [
+        pressed when touch.pressed || root.force-anim: {
+            btn.border-radius: m3_metrics.size_13;
+            layer-alpha: 0;
+            ripple-size: root.width * 2.5;
+            ripple-opacity: 0.15;
+            in {
+                animate btn.border-radius {
+                    duration: m3_animations.pressed_in_border_radius_duration;
+                    easing: m3_animations.standard_easing;
+                }
+                animate layer-alpha {
+                    duration: m3_animations.pressed_in_layer_alpha_duration;
+                    easing: m3_animations.ease_out_easing;
+                }
+                animate ripple-size {
+                    duration: m3_animations.pressed_in_ripple_size_duration;
+                    easing: m3_animations.ripple_easing;
+                }
+                animate ripple-opacity {
+                    duration: m3_animations.pressed_in_ripple_opacity_duration;
+                    easing: m3_animations.ease_in_easing;
+                }
+            }
+            out {
+                animate btn.border-radius {
+                    duration: m3_animations.pressed_out_border_radius_duration;
+                    easing: m3_animations.expressive_easing;
+                }
+                animate layer-alpha {
+                    duration: m3_animations.pressed_out_layer_alpha_duration;
+                    easing: m3_animations.ease_out_easing;
+                }
+                animate ripple-size {
+                    duration: m3_animations.pressed_out_ripple_size_duration;
+                    delay: m3_animations.pressed_out_ripple_size_delay;
+                }
+                animate ripple-opacity {
+                    duration: m3_animations.pressed_out_ripple_opacity_duration;
+                    easing: m3_animations.ease_out_easing;
+                }
+            }
+        }
+        hovered when touch.has-hover: {
+            layer-alpha: 0.08;
+            ripple-size: m3_metrics.size_0;
+            ripple-opacity: 0.0;
+            in {
+                animate btn.border-radius {
+                    duration: m3_animations.hovered_in_border_radius_duration;
+                    easing: m3_animations.expressive_easing;
+                }
+                animate layer-alpha {
+                    duration: m3_animations.hovered_in_layer_alpha_duration;
+                    easing: m3_animations.ease_out_easing;
+                }
+            }
+            out {
+                animate btn.border-radius {
+                    duration: m3_animations.hovered_out_border_radius_duration;
+                    easing: m3_animations.ease_out_easing;
+                }
+                animate layer-alpha {
+                    duration: m3_animations.hovered_out_layer_alpha_duration;
+                    easing: m3_animations.ease_out_easing;
+                }
+            }
+        }
+    ]
+
+    Rectangle {
+        background: transparent;
+        width: root.width;
+        height: root.height;
+
+        btn := Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: root.width;
+            height: m3_metrics.size_56;
+            border-radius: m3_metrics.border_radius_large;
+            background: m3_palette.current.primary;
+            clip: true;
+
+            Rectangle {
+                width: parent.width;
+                height: parent.height;
+                background: m3_palette.current.onPrimary;
+                opacity: layer-alpha;
+            }
+
+            Rectangle {
+                x: touch.mouse-x - self.width / 2;
+                y: touch.mouse-y - self.height / 2;
+
+                width: root.ripple-size;
+                height: root.ripple-size;
+                border-radius: self.width / 2;
+
+                background: m3_palette.current.onPrimary;
+                opacity: root.ripple-opacity;
+            }
+
+            Text {
+                text: root.text;
+                color: m3_palette.current.onPrimary;
+                font-size: m3_metrics.size_14;
+                font-weight: 600;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    touch := TouchArea {
+        width: root.width;
+        height: root.height;
+        clicked => {
+            root.force-anim = true;
+            root.clicked();
+        }
+    }
+}

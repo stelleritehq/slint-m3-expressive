@@ -6,13 +6,13 @@
 // By a UNIX_SOCKET (in @neon/socket.rs)
 // this is for later
 
-import { m3_scheme, m3_schemes } from "./scheme.slint";
+import { m3e_scheme, m3e_schemes } from "./scheme.slint";
 
-export global m3_palette {
+export global m3e_palette {
     // current active scheme (can be toggled to d/l dynamically) dark mode is default
-    out property <m3_scheme> current: root.dark;
+    out property <m3e_scheme> current: root.dark;
 
-    out property <m3_scheme> light: {
+    out property <m3e_scheme> light: {
         primary: #6750A4,
         onPrimary: #FFFFFF,
         primaryContainer: #EADDFF,
@@ -64,7 +64,7 @@ export global m3_palette {
         surfaceContainerHighest: #E6E0E9,
     };
 
-    out property <m3_scheme> dark: {
+    out property <m3e_scheme> dark: {
         primary: #D0BCFF,
         onPrimary: #381E72,
         primaryContainer: #4F378B,

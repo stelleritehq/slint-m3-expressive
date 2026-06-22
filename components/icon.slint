@@ -1,9 +1,9 @@
 // Copyright © rokybeast (github/@rokybeast)
 // The crate 'm3-expressive' is part of the Stellerite Shell.
 
-import { m3_typography } from "../libraries/typography.slint";
+import { m3e_typography } from "../libraries/typography.slint";
 
-export component M3Icon inherits Text {
+export component m3e_icon inherits Text {
     in property <string> glyph;
     in property <color> icon_color;
     in property <length> size;
@@ -11,5 +11,5 @@ export component M3Icon inherits Text {
     text: root.glyph;
     color: root.icon_color;
     font-size: root.size;
-    font-family: m3_typography.default_font;
+    font-family: m3e_typography.default_font;
 }

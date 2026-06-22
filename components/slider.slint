@@ -1,0 +1,102 @@
+// Copyright © rokybeast (github/@rokybeast)
+// The crate 'm3-expressive' is part of the Stellerite Shell.
+
+import { m3_animations } from "../libraries/animations.slint";
+import { m3_metrics } from "../libraries/metrics.slint";
+import { m3_palette } from "../libraries/palette.slint";
+
+export component m3e_slider inherits Rectangle {
+    in-out property <float> value: 0.5;
+
+    height: m3_metrics.size_64;
+    background: transparent;
+
+    touch := TouchArea {
+        property <bool> is-active: self.pressed || self.has-hover;
+
+        pointer-event(event) => {
+            if (event.button == PointerEventButton.left && event.kind == PointerEventKind.down) {
+                root.value = Math.max(0.0, Math.min(1.0, (touch.pressed-x / root.width)));
+            }
+        }
+
+        moved => {
+            if (self.pressed) {
+                root.value = Math.max(0.0, Math.min(1.0, (touch.mouse-x / root.width)));
+            }
+        }
+    }
+
+    property <length> current-track-height: touch.is-active ? m3_metrics.size_40 : m3_metrics.size_12;
+    property <length> gap: m3_metrics.size_3;
+
+    Rectangle {
+        x: m3_metrics.size_0;
+        y: (root.height - parent.current-track-height) / 2;
+        height: parent.current-track-height;
+        width: Math.max(0px, Thumb.x - root.gap);
+        background: m3_palette.current.primary;
+        border-radius: touch.is-active ? m3_metrics.size_12 : m3_metrics.size_5;
+        clip: true;
+
+        animate height, y, border-radius {
+            duration: m3_animations.duration_short;
+            easing: m3_animations.bouncier_curve;
+        }
+
+        Text {
+            x: m3_metrics.size_12;
+            y: (parent.height - self.height) / 2;
+            text: Math.round(root.value * 100) + "%";
+            color: m3_palette.current.onPrimary;
+            font-weight: 700;
+            // only visible if active AND value >= 50%
+            opacity: touch.is-active && root.value >= 0.5 ? 1.0 : 0.0;
+
+            animate opacity { duration: m3_animations.duration_short; }
+        }
+    }
+
+    Rectangle {
+        x: Thumb.x + Thumb.width + root.gap;
+        y: (root.height - parent.current-track-height) / 2;
+        height: parent.current-track-height;
+        width: Math.max(0px, root.width - self.x);
+        background: m3_palette.current.surfaceVariant;
+        border-radius: touch.is-active ? m3_metrics.size_14 : m3_metrics.size_4;
+        clip: true;
+
+        animate height, y, border-radius {
+            duration: m3_animations.duration_short;
+            easing: m3_animations.bouncier_curve;
+        }
+
+        Text {
+            x: parent.width - self.width - m3_metrics.size_12;
+            y: (parent.height - self.height) / 2;
+            text: Math.round(root.value * 100) + "%";
+            color: m3_palette.current.secondary;
+            font-weight: 700;
+            // only visible if active AND value < 50%
+            opacity: touch.is-active && root.value < 0.5 ? 1.0 : 0.0;
+
+            animate opacity { duration: m3_animations.duration_short; }
+        }
+    }
+
+    Thumb := Rectangle {
+        x: (root.value * root.width) - (self.width / 2);
+        y: (root.height - self.height) / 2;
+        width: touch.is-active ? m3_metrics.size_7_885 : m3_metrics.size_6_5;
+        height: touch.is-active ? m3_metrics.size_56 : m3_metrics.size_48;
+        border-radius: touch.is-active ? m3_metrics.size_5 : m3_metrics.size_5;
+        background: m3_palette.current.primary;
+        border-width: m3_metrics.size_1_5;
+        border-color: m3_palette.current.onPrimary;
+
+        animate width, height, x, y {
+            duration: m3_animations.duration_short;
+            easing: m3_animations.bouncier_curve;
+        }
+    }
+}

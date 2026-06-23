@@ -1,0 +1,90 @@
+// Copyright © rokybeast (github/@rokybeast)
+// The crate 'm3-expressive' is part of the Stellerite Shell.
+
+import { m3e_palette } from "../libraries/palette.slint";
+import { m3e_metrics } from "../libraries/metrics.slint";
+import { m3e_animations } from "../libraries/animations.slint";
+import { m3e_icon } from "./icon.slint";
+
+export component m3e_switch {
+    in-out property <bool> checked: false;
+    in property <string> icon_checked: "󰄬"; // nf-md-tick
+    in property <string> icon_unchecked: "󰅖"; // nf-md-close
+    in property <bool> show_icon: false;
+
+    width: 52px;
+    height: 32px;
+
+    track := Rectangle {
+        width: 100%;
+        height: 100%;
+        border-radius: self.height / 2;
+        background: root.checked ? m3e_palette.current.primary : m3e_palette.current.surfaceVariant;
+        border-width: root.checked ? 0px : 2px;
+        border-color: root.checked ? transparent : m3e_palette.current.outline;
+
+        animate background, border-color, border-width {
+            duration: m3e_animations.duration_short;
+            easing: m3e_animations.standard_easing;
+        }
+
+        layer := Rectangle {
+            width: 40px;
+            height: 40px;
+            border-radius: self.height / 2;
+            x: thumb.x + (thumb.width - self.width) / 2;
+            y: thumb.y + (thumb.height - self.height) / 2;
+            background: root.checked ? m3e_palette.current.onPrimary : m3e_palette.current.onSurface;
+            opacity: touch.has-hover ? 0.08 : 0.0;
+
+            animate opacity {
+                duration: m3e_animations.duration_short;
+                easing: m3e_animations.standard_easing;
+            }
+        }
+
+        thumb := Rectangle {
+            property <length> resting_width: root.checked ? 28px : 20px;
+            property <length> stretch_width: root.checked ? 36px : 30px;
+            property <length> target_width: touch.pressed ? self.stretch_width : self.resting_width;
+            property <length> target_height: root.checked ? 28px : 20px;
+
+            width: self.target_width;
+            height: self.target_height;
+            border-radius: self.height / 2;
+            y: (parent.height - self.target_height) / 2;
+            x: root.checked ? parent.width - self.target_width - 2px : 6px;
+            background: root.checked ? m3e_palette.current.onPrimary : m3e_palette.current.onSurfaceVariant;
+
+            animate x, y, width, height, background {
+                duration: m3e_animations.duration_short;
+                easing: m3e_animations.standard_easing;
+            }
+
+            // warn: using custom icons is an issue, because the nerd-font
+            // doesnt render propely, and only the pre-defined ones render
+            // properly...
+            icon := m3e_icon {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                glyph: root.checked ? root.icon_checked : root.icon_unchecked;
+                size: 16px;
+                icon_color: root.checked ? m3e_palette.current.primary : m3e_palette.current.surfaceVariant;
+                opacity: (root.show_icon && self.glyph != "") ? 1.0 : 0.0;
+
+                animate icon_color, size, opacity {
+                    duration: m3e_animations.duration_short;
+                    easing: m3e_animations.standard_easing;
+                }
+            }
+        }
+    }
+
+    touch := TouchArea {
+        width: 100%;
+        height: 100%;
+        clicked => {
+            root.checked = !root.checked;
+        }
+    }
+}
